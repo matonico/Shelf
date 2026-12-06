@@ -5,14 +5,14 @@ A private, single-user reading library. React, TypeScript, Vite and Supabase; no
 ## Setup
 
 1. Create a Supabase project at https://supabase.com/dashboard. In SQL Editor, paste and run `supabase/001_schema.sql` once, then run `supabase/002_authenticated_grants.sql`. It creates four RLS-protected tables, policies and indexes. Each row belongs to a user; composite foreign keys also prevent cross-user links. Keep the schema if you later add a separate reads table: this version tracks one reading per book.
-2. In Authentication  Users, add your user manually with an email and password. Confirm the email if prompted. Under Authentication  Providers  Email, turn off public sign-ups (dashboard labels can change). There is no sign-up screen in Shelf. Confirm that email/password login is enabled.
-3. Copy `.env.example` to `.env`. From Project Settings  API (or Connect), set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` to the project URL and **publishable or legacy anon key**. These are public client credentials, protected by RLS; never use or commit a secret/service_role key. `.env` is ignored by git. Optionally configure `VITE_GOOGLE_BOOKS_API_KEY` for Google Books fallback; enable the Books API and restrict the key appropriately in Google Cloud. This key is visible in the browser too.
+2. In Authentication → Users, add your user manually with an email and password. Confirm the email if prompted. Under Authentication → Providers → Email, turn off public sign-ups (dashboard labels can change). There is no sign-up screen in Shelf. Confirm that email/password login is enabled.
+3. Copy `.env.example` to `.env`. From Project Settings → API (or Connect), set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` to the project URL and **publishable or legacy anon key**. These are public client credentials, protected by RLS; never use or commit a secret/service_role key. `.env` is ignored by git. Optionally configure `VITE_GOOGLE_BOOKS_API_KEY` for Google Books fallback; enable the Books API and restrict the key appropriately in Google Cloud. This key is visible in the browser too.
 4. Run `npm install` then `npm run dev`. Open the displayed local URL and sign in. Starter genres are added if the account has none and can be changed in Settings.
 5. Run `npm test` and `npm run build` to check the app. `npm run preview` serves the production build. PWA installation requires HTTPS or localhost; the service worker caches the app shell, not your private database. Online access is needed for auth and data. Supabase stores the session on the device, so use a device you trust and sign out on shared devices.
 
 ## Deploy on GitHub Pages
 
-Create a GitHub repository and push this directory to its `master` branch. In repository Settings  Secrets and variables  Actions  Variables, add `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` and optionally `VITE_GOOGLE_BOOKS_API_KEY`. In Settings  Pages select **GitHub Actions** as the source. The supplied workflow installs, builds and deploys on pushes to `master`. It sets the Vite base to `/<repository-name>/`; the app uses in-memory navigation, so deep-link server rewrites are unnecessary. For a user/organisation site named `<owner>.github.io`, change `VITE_BASE_PATH` in the workflow to `/` instead. Visit the Pages URL after the workflow completes. Build-time variables are visible in the published JavaScript and must never contain a service key.
+Create a GitHub repository and push this directory to its `master` branch. In repository Settings → Secrets and variables → Actions → Variables, add `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` and optionally `VITE_GOOGLE_BOOKS_API_KEY`. In Settings → Pages select **GitHub Actions** as the source. The supplied workflow installs, builds and deploys on pushes to `master`. It sets the Vite base to `/<repository-name>/`; the app uses in-memory navigation, so deep-link server rewrites are unnecessary. For a user/organisation site named `<owner>.github.io`, change `VITE_BASE_PATH` in the workflow to `/` instead. Visit the Pages URL after the workflow completes. Build-time variables are visible in the published JavaScript and must never contain a service key.
 
 ## Verify RLS
 
@@ -31,7 +31,6 @@ Books count in the month of their finish date if precision is day or month. Year
 Open Library search provides work-level metadata, including a median page count that may not match your edition: check and edit it. Google Books is attempted when Open Library errors or returns no results. Manual entry always works. Covers are remote URLs, and metadata is saved with each book.
 
 Supabase free projects may be paused after approximately one week of inactivity. Resume a paused project from the Supabase dashboard; see https://supabase.com/docs/guides/platform/going-into-prod#pausing-of-projects. No keepalive is required.
-
 
 
 
